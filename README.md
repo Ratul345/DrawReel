@@ -10,6 +10,10 @@
 
 You, or an AI agent, write the lines and the drawing code. DrawReel previews it, lets you fix things by hand, and exports an MP4. It is built with Tauri 2 and Rust, with no web framework.
 
+## Why it exists
+
+DrawReel was built so that small fixes do not need the AI agent. Move a drawing, change a line or adjust the timing yourself in the app, and save your tokens for the big jobs.
+
 ## What it does
 
 - Tall 9:16 (Reels, Shorts) and wide 16:9 (YouTube) videos
