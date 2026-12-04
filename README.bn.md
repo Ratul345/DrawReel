@@ -5,7 +5,8 @@
 <p align="center">কোডে আঁকা ভিডিও এডিট করার ছোট Windows অ্যাপ।<br>
 <a href="README.md">English</a></p>
 
-<p align="center"><a href="assets/trailer.mp4"><img src="assets/trailer-poster.jpg" width="720" alt="DrawReel-এর ৩৫ সেকেন্ডের ট্রেলার দেখুন"></a></p>
+<p align="center"><img src="assets/trailer.webp" width="720" alt="DrawReel trailer"><br>
+<a href="https://github.com/Ratul345/DrawReel/raw/main/assets/trailer.mp4">শব্দসহ ট্রেলার ডাউনলোড করুন</a></p>
 
 লেখা আর আঁকার কোড আপনি বা কোনো AI লেখে। DrawReel সেটা দেখায়, হাতে ঠিক করতে দেয়, আর MP4 বানায়।
 
