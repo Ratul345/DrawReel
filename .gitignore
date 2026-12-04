@@ -1,0 +1,28 @@
+# build output and local caches
+/target/
+/.cargo-home/
+/src-tauri/gen/
+/*.exe
+*.log
+
+# local copies and one-off personal scripts
+/backups/
+/tools/
+*.original
+project.backup.json
+
+# rendered videos
+out/
+
+# secrets and keys
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+
+# editors and Windows
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

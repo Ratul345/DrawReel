@@ -1,0 +1,8 @@
+{
+  "title": "",
+  "name": "video",
+  "fps": 30,
+  "scenes": "scenes.js",
+  "voice": "",
+  "phrases": []
+}

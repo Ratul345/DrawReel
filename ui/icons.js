@@ -1,0 +1,46 @@
+// Line icons on a 24px grid, drawn for this app. <i data-i="name"></i> is filled in at load.
+'use strict';
+const ICONS = {
+  logo: '<path d="M5 4l16 8-16 8z"/><circle cx="11" cy="12" r="2"/><path d="M13 12h8"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  save: '<path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/>',
+  export: '<path d="M12 15V3m0 0L7.500 7.500M12 3l4.500 4.500M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
+  sound: '<path d="M4 9h3l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',
+  captions: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 11h4M13 11h4M7 15h7M16 15h1"/>',
+  scenes: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/>',
+  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.500" cy="9.500" r="1.500"/><path d="M21 16l-5-5-9 9"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>',
+  music: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  duck: '<path d="M3 7h4l4 9h2l4-9h4M12 3v7m0 0-2.500-2.500M12 10l2.500-2.500"/>',
+  eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  move: '<path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/>',
+  size: '<path d="M3 18 8 6l5 12M5 14h6M15 18l3-7 3 7M16 16h4"/>',
+  contrast: '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
+  palette: '<path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2-.7-1.400.3-2.500 1.700-2.500H18a3 3 0 0 0 3-3C21 7.500 17 3 12 3z"/><circle cx="7.500" cy="11" r="1"/><circle cx="10" cy="7.500" r="1"/><circle cx="14.500" cy="7.500" r="1"/>',
+  tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.500"/>',
+  text: '<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+  play: '<path d="M8 5l11 7-11 7z" fill="currentColor"/>',
+  pause: '<path d="M8 5v14M16 5v14" stroke-width="3"/>',
+  prev: '<path d="M18 6l-8 6 8 6zM6 6v12" fill="currentColor"/>',
+  next: '<path d="M6 6l8 6-8 6zM18 6v12" fill="currentColor"/>',
+  back: '<path d="M15 6l-6 6 6 6"/>',
+  fwd: '<path d="M9 6l6 6-6 6"/>',
+  safe: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 15h12M9 18.500h6"/>',
+  ai: '<path d="M11 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 15v6M16 18h6"/>',
+  copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  undo: '<path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 6 6"/>',
+  redo: '<path d="m15 7 5 5-5 5M20 12H10a6 6 0 0 0-6 6"/>',
+  zoomin: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/>',
+  zoomout: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6"/>',
+  split: '<path d="M12 3v18M8 8l-4 4 4 4M16 8l4 4-4 4"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',
+  magnet: '<path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4zM6 8h4M14 8h4"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  check: '<path d="M4 12l5 5L20 6"/>',
+};
+const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+function paintIcons(root = document) {
+  root.querySelectorAll('i[data-i]').forEach(el => el.innerHTML = icon(el.dataset.i));
+}

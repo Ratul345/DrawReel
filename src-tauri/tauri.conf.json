@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "DrawReel",
+  "version": "0.2.0",
+  "identifier": "com.drawreel.editor",
+  "build": { "frontendDist": "../ui" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{ "title": "DrawReel", "width": 1280, "height": 820, "minWidth": 1000, "minHeight": 680, "theme": "Dark", "visible": false, "dragDropEnabled": false }],
+    "security": { "csp": "default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src ipc: http://ipc.localhost" }
+  },
+  "bundle": { "active": false, "icon": ["icons/icon.ico"] }
+}

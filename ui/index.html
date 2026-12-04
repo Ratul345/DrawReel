@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>DrawReel</title>
+<link rel="stylesheet" href="style.css">
+
+<header>
+  <div><button id="brand" class="brand" aria-label="হোম" title="হোম"><i data-i="logo"></i></button><nav id="menubar" aria-label="মেনু"></nav></div>
+  <div id="doc"><span id="title"></span><i id="unsaved" title="সেভ হয়নি" hidden></i></div>
+  <div class="actions">
+    <button id="open" class="ib" hidden data-tip="ফোল্ডার খুলুন" aria-label="ফোল্ডার খুলুন"><i data-i="folder"></i></button>
+    <button id="save" class="ib" hidden data-tip="সেভ (Ctrl+S)" aria-label="সেভ"><i data-i="save"></i></button>
+    <button id="ai" data-tip="MCP যুক্ত করুন"><i data-i="ai"></i>MCP</button>
+    <button id="export" class="cta"><i data-i="export"></i>Export</button>
+  </div>
+</header>
+
+<main>
+  <aside class="panel">
+    <nav aria-label="প্যানেল">
+      <button data-tab="scenes" class="on"><i data-i="scenes"></i><span>দৃশ্য</span></button>
+      <button data-tab="audio"><i data-i="sound"></i><span>অডিও</span></button>
+      <button data-tab="caption"><i data-i="captions"></i><span>সাবটাইটেল</span></button>
+      <button data-tab="thumb"><i data-i="image"></i><span>থাম্বনেইল</span></button>
+      <button id="aiTab"><i data-i="ai"></i><span>MCP</span></button>
+    </nav>
+
+    <div class="tab split" id="tab-scenes">
+      <div class="side">
+        <button data-sub="lines" class="on">সব লাইন</button>
+        <button data-sub="pics">দৃশ্যের ছবি</button>
+      </div>
+      <div class="body">
+        <div id="list"></div>
+        <div id="pics" hidden></div>
+        <label class="field" id="tailField"><i data-i="clock"></i><span>শেষে বাড়তি সময় (সেকেন্ড)</span><input type="number" min="0.5" max="8" step="0.1" data-bind="tail"></label>
+      </div>
+    </div>
+
+    <div class="tab" id="tab-audio" hidden>
+      <div class="voicefile"><i data-i="mic"></i><span id="voiceName"></span><button id="replaceVoice"></button></div>
+      <label class="slider"><i data-i="mic"></i><span>ভয়েস</span><output></output><input type="range" min="0" max="200" data-bind="audio.voice"></label>
+      <label class="slider"><i data-i="music"></i><span>মিউজিক</span><output></output><input type="range" min="0" max="300" data-bind="audio.music"></label>
+      <label class="switch"><i data-i="duck"></i><span>কথার সময় মিউজিক কমবে</span><input type="checkbox" data-bind="audio.duck"></label>
+      <p class="hint">১০০ মানে আগের ভিডিওর মতো।</p>
+    </div>
+
+    <div class="tab" id="tab-caption" hidden>
+      <label class="switch"><i data-i="eye"></i><span>সাবটাইটেল দেখাও</span><input type="checkbox" data-bind="caption.show"></label>
+      <label class="slider"><i data-i="move"></i><span>জায়গা</span><output></output><input type="range" min="120" max="1800" data-bind="caption.y"></label>
+      <p class="warn" id="safe" hidden>নিচের দিকে চলে গেছে, Reels-এর বোতামে ঢেকে যেতে পারে।</p>
+      <label class="slider"><i data-i="size"></i><span>সাইজ</span><output></output><input type="range" min="36" max="110" data-bind="caption.size"></label>
+      <label class="slider"><i data-i="contrast"></i><span>পিছনের গাঢ়ত্ব</span><output></output><input type="range" min="0" max="100" data-bind="caption.bg"></label>
+      <div class="swatches"><i data-i="palette"></i><span>বড় শব্দের রঙ</span>
+        <div id="swatches"></div>
+        <input type="color" data-bind="caption.highlight" aria-label="নিজের রঙ">
+      </div>
+      <h3>উপরের ছোট শিরোনাম</h3>
+      <label class="switch"><i data-i="tag"></i><span>দেখাও</span><input type="checkbox" data-bind="label.show"></label>
+      <label class="slider"><i data-i="move"></i><span>জায়গা</span><output></output><input type="range" min="80" max="600" data-bind="label.y"></label>
+      <label class="slider"><i data-i="size"></i><span>সাইজ</span><output></output><input type="range" min="28" max="80" data-bind="label.size"></label>
+    </div>
+
+    <div class="tab" id="tab-thumb" hidden>
+      <p class="hint">টাইমলাইনে পছন্দের মুহূর্তে যান, চাইলে বড় লেখা দিন।</p>
+      <label class="stack"><span><i data-i="text"></i>বড় লেখা</span><textarea rows="3" data-bind="thumb.title"></textarea></label>
+      <label class="slider"><i data-i="move"></i><span>জায়গা</span><output></output><input type="range" min="200" max="1600" data-bind="thumb.y"></label>
+      <label class="slider"><i data-i="size"></i><span>সাইজ</span><output></output><input type="range" min="60" max="180" data-bind="thumb.size"></label>
+      <button id="thumbSave" class="cta wide"><i data-i="image"></i>থাম্বনেইল সেভ</button>
+    </div>
+
+    <div id="emptyLib" class="split">
+      <div class="side">
+        <button data-empty="add" class="on">যোগ করুন</button>
+        <button data-empty="scenes">দৃশ্য</button>
+      </div>
+      <div class="body" id="emptyAdd">
+        <button id="addVoice" class="drop"><span class="round"><i data-i="plus"></i></span><b id="addTitle"></b><small id="addNote"></small></button>
+        <p>গল্প আর ছবি নেই? এগুলো দিয়ে শুরু করুন</p>
+        <div class="two">
+          <button id="blankAi" class="big main"><i data-i="ai"></i><b>AI দিয়ে বানান</b><small>নির্দেশ কপি করুন</small></button>
+          <button id="blankOpen" class="big"><i data-i="folder"></i><b>ফোল্ডার খুলুন</b><small>অন্য প্রজেক্ট</small></button>
+        </div>
+        <small id="blankDir"></small>
+      </div>
+      <div class="body" id="emptyScenes" hidden><p>এখনো কোনো দৃশ্য নেই।</p></div>
+    </div>
+    <input id="voiceFile" type="file" accept=".mp3,.wav,.m4a,.ogg" hidden>
+  </aside>
+
+  <div id="monitor" class="panel">
+    <h2>প্রিভিউ</h2>
+  <section id="stage">
+    <div id="frame">
+      <canvas id="c" width="1080" height="1920"></canvas>
+      <div id="pick" hidden></div>
+      <div id="zone" hidden></div>
+      <div id="noPicture"><i data-i="play"></i></div>
+    </div>
+  </section>
+  <div id="transport">
+    <span id="clock">0:00.0 / 0:00.0</span>
+    <div class="keys">
+      <button id="prevScene" class="ib" data-tip="আগের দৃশ্য" aria-label="আগের দৃশ্য"><i data-i="prev"></i></button>
+      <button id="prevFrame" class="ib" data-tip="এক ফ্রেম পিছনে (←)" aria-label="এক ফ্রেম পিছনে"><i data-i="back"></i></button>
+      <button id="play" data-tip="চালু / বন্ধ (Space)" aria-label="চালু বা বন্ধ"><i data-i="play"></i></button>
+      <button id="nextFrame" class="ib" data-tip="এক ফ্রেম সামনে (→)" aria-label="এক ফ্রেম সামনে"><i data-i="fwd"></i></button>
+      <button id="nextScene" class="ib" data-tip="পরের দৃশ্য" aria-label="পরের দৃশ্য"><i data-i="next"></i></button>
+    </div>
+    <button id="zoneBtn" class="ib" data-tip="Reels-এর ঢাকা জায়গা দেখাও" aria-label="নিরাপদ জায়গা" aria-pressed="false"><i data-i="safe"></i></button>
+  </div>
+  </div>
+
+  <section id="inspector" class="panel" aria-label="বিস্তারিত">
+    <h2>বিস্তারিত</h2>
+    <div id="props"></div>
+  </section>
+</main>
+
+<footer class="panel">
+  <div id="tools">
+    <button id="undo" class="ib" data-tip="আগের অবস্থা (Ctrl+Z)" aria-label="আনডু" disabled><i data-i="undo"></i></button>
+    <button id="redo" class="ib" data-tip="আবার করুন (Ctrl+Y)" aria-label="রিডু" disabled><i data-i="redo"></i></button>
+    <span class="sep"></span>
+    <button id="split" class="ib" data-tip="প্লেহেডের জায়গায় দুই ভাগ (S)" aria-label="ভাগ করুন"><i data-i="split"></i></button>
+    <button id="duplicate" class="ib" data-tip="বাছাই করা লাইনের কপি (Ctrl+D)" aria-label="কপি"><i data-i="copy"></i></button>
+    <button id="remove" class="ib" data-tip="বাছাই করা লাইন মুছুন (Delete)" aria-label="মুছুন"><i data-i="trash"></i></button>
+    <span class="gap"></span>
+    <button id="snap" class="ib" data-tip="চুম্বক: কিনারা মিলিয়ে বসানো (Alt চাপলে বন্ধ)" aria-label="স্ন্যাপিং" aria-pressed="true"><i data-i="magnet"></i></button>
+    <button id="zoomOut" class="ib" data-tip="ছোট করুন" aria-label="টাইমলাইন ছোট করুন"><i data-i="zoomout"></i></button>
+    <input id="zoom" type="range" min="1" max="8" step="0.25" value="1" aria-label="টাইমলাইন জুম">
+    <button id="zoomIn" class="ib" data-tip="বড় করুন (Ctrl + স্ক্রল)" aria-label="টাইমলাইন বড় করুন"><i data-i="zoomin"></i></button>
+  </div>
+  <div id="tracks">
+    <div id="heads">
+      <span class="h-ruler"></span>
+      <span class="h-video"><i data-i="scenes"></i>দৃশ্য</span>
+      <span class="h-cap"><i data-i="captions"></i>লেখা</span>
+      <span class="h-voice"><i data-i="mic"></i>ভয়েস</span>
+      <span class="h-music"><i data-i="music"></i>মিউজিক</span>
+    </div>
+    <div id="scroll">
+    <div id="timeline">
+      <div id="ruler"></div>
+      <div id="blocks"></div>
+      <div id="capTrack"></div>
+      <canvas id="voiceWave"></canvas>
+      <canvas id="musicWave"></canvas>
+      <div id="snapLine" hidden></div>
+      <div id="head"></div>
+    </div>
+    </div>
+  </div>
+  <div id="emptyTime"><i data-i="scenes"></i><span>ভয়েস ফাইল এখানে টেনে আনুন, অথবা AI দিয়ে গল্প বানান</span></div>
+</footer>
+
+<div id="home" hidden>
+  <div class="page">
+    <div class="head">
+      <i data-i="logo"></i><h1>DrawReel</h1>
+      <button id="homeBack" hidden>খোলা প্রজেক্টে ফিরুন</button>
+    </div>
+    <div class="starts">
+      <button id="homeNew" class="start main"><i data-i="plus"></i><b>নতুন প্রজেক্ট</b><small>ফাঁকা টাইমলাইন দিয়ে শুরু</small></button>
+      <button id="homeOpen" class="start"><i data-i="folder"></i><b>প্রজেক্ট খুলুন</b><small>আগের ফোল্ডার</small></button>
+      <button id="homeAi" class="start"><i data-i="ai"></i><b>MCP দিয়ে বানান</b><small>আপনার AI যুক্ত করুন</small></button>
+    </div>
+    <h2>সাম্প্রতিক প্রজেক্ট</h2>
+    <p class="hint" id="noRecent" hidden>এখনো কোনো প্রজেক্ট নেই। "নতুন প্রজেক্ট" দিয়ে শুরু করুন।</p>
+    <div id="recent"></div>
+  </div>
+</div>
+<div id="newBox" class="overlay" hidden>
+  <form id="newForm" class="dialog">
+    <span class="badge"><i data-i="plus"></i></span>
+    <h2>নতুন প্রজেক্ট</h2>
+    <label>নাম<input type="text" id="newName" maxlength="60" required></label>
+    <fieldset class="shape"><legend>ভিডিওর মাপ</legend>
+      <label><input type="radio" name="format" value="9:16" checked><b>খাড়া 9:16</b><small>Reels, Shorts</small></label>
+      <label><input type="radio" name="format" value="16:9"><b>চওড়া 16:9</b><small>YouTube</small></label>
+    </fieldset>
+    <div class="where"><small id="newWhere"></small><button type="button" id="newPlace">জায়গা বদলান</button></div>
+    <div class="choices"><button type="button" id="newCancel">বাতিল</button><button class="cta">তৈরি করুন</button></div>
+  </form>
+</div>
+<div id="busy" hidden>
+  <div>
+    <i data-i="export"></i>
+    <p id="busyText"></p>
+    <progress id="bar" max="1" value="0"></progress>
+    <div class="row">
+      <button id="cancel">বাতিল</button>
+      <button id="show" class="cta" hidden><i data-i="folder"></i>ফাইলটা দেখুন</button>
+    </div>
+  </div>
+</div>
+<div id="aiPanel" class="overlay" hidden>
+  <div>
+    <button id="aiClose" class="ib" aria-label="বন্ধ করুন"><i data-i="close"></i></button>
+    <i data-i="ai"></i>
+    <p><b>MCP দিয়ে যুক্ত করুন</b><br>একবার যোগ করলে আপনার AI নিজেই প্রজেক্ট বানাতে, দেখতে আর export করতে পারবে।</p>
+    <div id="aiClients" role="tablist"></div>
+    <p id="aiHow"></p>
+    <pre id="aiConfig"></pre>
+    <button id="copyConfig" class="wide"><i data-i="copy"></i>কপি করুন</button>
+    <p><b>MCP ছাড়া</b><br>যে AI কমান্ড চালাতে পারে, তাকে এই নির্দেশ দিন, শেষে লিখুন আপনি কী চান।</p>
+    <button id="copyPrompt" class="cta wide"><i data-i="copy"></i>AI-এর জন্য নির্দেশ কপি</button>
+  </div>
+</div>
+<div id="toast" role="status" hidden></div>
+
+<script src="i18n.js"></script>
+<script src="icons.js"></script>
+<script src="engine.js"></script>
+<script src="dialog.js"></script>
+<script src="app.js"></script>
+<script src="parts.js"></script>
+<script src="home.js"></script>
+<script src="ai.js"></script>
+<script src="menu.js"></script>
+</html>
