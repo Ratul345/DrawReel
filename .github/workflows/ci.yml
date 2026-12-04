@@ -1,0 +1,27 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# pull requests come from strangers: the build may only read
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        shell: bash
+        run: for f in ui/*.js ai/template/scenes.js; do node --check "$f" || exit 1; done
+      - name: Build
+        run: cargo build --release --locked --manifest-path src-tauri/Cargo.toml
+      - name: Command line starts
+        run: ./src-tauri/target/release/drawreel-cli.exe help

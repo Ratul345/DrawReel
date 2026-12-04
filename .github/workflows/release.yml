@@ -1,0 +1,28 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: cargo build --release --locked --manifest-path src-tauri/Cargo.toml
+      - name: Pack
+        run: |
+          New-Item -ItemType Directory DrawReel | Out-Null
+          Copy-Item src-tauri/target/release/drawreel.exe DrawReel/DrawReel.exe
+          Copy-Item src-tauri/target/release/drawreel-cli.exe, LICENSE, README.md, README.bn.md DrawReel
+          $zip = "DrawReel-$env:GITHUB_REF_NAME-windows-x64.zip"
+          Compress-Archive DrawReel $zip
+          "$((Get-FileHash $zip -Algorithm SHA256).Hash.ToLower())  $zip" | Set-Content "$zip.sha256"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME (Get-ChildItem DrawReel-*.zip*).FullName --title "DrawReel $env:GITHUB_REF_NAME" --notes-file .github/release-notes.md

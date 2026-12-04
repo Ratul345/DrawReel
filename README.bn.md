@@ -23,6 +23,10 @@
 - [FFmpeg](https://ffmpeg.org/), `PATH`-এ থাকতে হবে
 - বিল্ড করতে: [Rust](https://rustup.rs/) আর Visual Studio C++ build tools
 
+## ডাউনলোড
+
+[Releases](https://github.com/Ratul345/DrawReel/releases/latest) থেকে সর্বশেষ zip নামিয়ে খুলুন, তারপর `DrawReel.exe` চালান।
+
 ## বিল্ড ও চালানো
 
 ```powershell

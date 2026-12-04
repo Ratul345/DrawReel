@@ -23,6 +23,10 @@ You, or an AI agent, write the lines and the drawing code. DrawReel previews it,
 - [FFmpeg](https://ffmpeg.org/) on `PATH` (not included)
 - To build: [Rust](https://rustup.rs/) and the Visual Studio C++ build tools
 
+## Download
+
+Get the latest zip from [Releases](https://github.com/Ratul345/DrawReel/releases/latest), extract it and run `DrawReel.exe`.
+
 ## Build and run
 
 ```powershell
