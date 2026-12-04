@@ -5,6 +5,8 @@
 <p align="center">A small Windows video editor for videos that are drawn with code.<br>
 <a href="README.bn.md">বাংলা</a></p>
 
+<p align="center"><a href="assets/trailer.mp4"><img src="assets/trailer-poster.jpg" width="720" alt="Watch the 35 second DrawReel trailer"></a></p>
+
 You, or an AI agent, write the lines and the drawing code. DrawReel previews it, lets you fix things by hand, and exports an MP4. It is built with Tauri 2 and Rust, with no web framework.
 
 ## What it does
